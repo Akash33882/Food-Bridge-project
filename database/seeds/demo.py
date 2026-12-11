@@ -4,16 +4,17 @@ from datetime import timedelta
 
 from sqlalchemy import select
 
-from backend.config import DEMO, SECRET
+from backend.config import DEMO, DEMO_ACCESS_KEY, ON_RENDER, SECRET
 from backend.database import SessionLocal, begin_write, now
 from backend.models import (Address, Agreement, Assignment, Donation, DonationRequest, History,
                             NgoVerification, Organization, Recycler, Requirement, User, Volunteer)
 from backend.security.auth import hasher, revoke_all, verify_password
 from backend.services.donations import transition
 
-def credentials():
+def credentials(access_key=None):
+    key = (access_key or DEMO_ACCESS_KEY or SECRET).encode()
     return {role: {"email": f"{role}@foodbridge.demo",
-                   "password": hmac.new(SECRET.encode(), f"foodbridge-demo:{role}".encode(), hashlib.sha256).hexdigest()[:24]}
+                   "password": hmac.new(key, f"foodbridge-demo:{role}".encode(), hashlib.sha256).hexdigest()[:24]}
             for role in ("donor", "ngo", "volunteer", "admin")}
 
 def seed():
@@ -78,7 +79,8 @@ def seed():
                          "ingredients":"Wheat flour, yeast and salt" if index == 1 else "Rice, vegetables, oil and spices",
                          "allergens":"Wheat (gluten)" if index == 1 else "Prepared in a shared kitchen",
                          "storage":"Covered in the kitchen’s designated storage area", "packaging":"Sealed food-grade boxes",
-                         "contact":"Anika Rao", "phone":"9876543210", "instructions":"Use the kitchen side entrance.",
+                         "contact":"Anika Rao", "phone":"0000000000" if ON_RENDER else "9876543210",
+                         "instructions":"Use the kitchen side entrance.",
                          "sealed":True,"protected_storage":True,"declaration":True,"temperature":""})
             db.add(row)
             db.flush()

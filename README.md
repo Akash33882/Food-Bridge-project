@@ -77,6 +77,7 @@ Accounts registered while **Demonstration mode** was active appear under `storag
 | [Project and architecture](docs/architecture.md) | Problem, objectives, requirements, use cases, data flow, ER diagram and schema |
 | [API and operations](docs/api-operations.md) | API groups, SQLite backup and restore, logs and operator commands |
 | [Android and Windows clients](docs/native-clients.md) | Install, connect, build and troubleshoot |
+| [Deploy to Render](docs/deploy-render.md) | Free web service settings, hosted demo sign-ins, and storage limits |
 | [Security and limitations](docs/security.md) | Authentication, privacy, food safety, limitations and future work |
 | [Test results](docs/testing.md) | Executed tests and device coverage |
 | [Design assets](docs/design-assets.md) | Landing photograph prompt and bundled assets |

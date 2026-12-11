@@ -24,6 +24,7 @@ def parser():
         command = commands.add_parser(name)
         if name == "demo-accounts":
             command.add_argument("--json",action="store_true")
+            command.add_argument("--hosted", action="store_true", help="derive hosted demo sign-ins from a private key prompt")
         if name == "demo-showcase":
             command.add_argument("donor_email")
             command.add_argument("ngo_email")
@@ -44,9 +45,26 @@ def parser():
             command.add_argument("--demo",action="store_true")
     return cli
 
+
+def print_demo_accounts(accounts, as_json):
+    if as_json:
+        print(json.dumps(accounts))
+    else:
+        for role, entry in accounts.items():
+            print(f"{role.title():12} {entry['email']:28} {entry['password']}")
+
+
 def main():
     cli=parser()
     args=cli.parse_args()
+    if args.command == "demo-accounts" and args.hosted:
+        from database.seeds.demo import credentials
+
+        key = getpass.getpass("Hosted demo access key: ")
+        if len(key) < 32:
+            cli.error("Enter the hosted FB_DEMO_ACCESS_KEY of at least 32 characters.")
+        print_demo_accounts(credentials(key), args.json)
+        return
     configure()
     if args.command == "configure":
         return
@@ -102,12 +120,7 @@ def main():
         from database.seeds.demo import credentials, seed
         seed()
         if args.command == "demo-accounts":
-            accounts = credentials()
-            if args.json:
-                print(json.dumps(accounts))
-            else:
-                for role, entry in accounts.items():
-                    print(f"{role.title():12} {entry['email']:28} {entry['password']}")
+            print_demo_accounts(credentials(), args.json)
             return
         print("Use python -m scripts.manage demo-accounts in a private terminal for demo sign-ins.", flush=True)
     if args.command == "serve":

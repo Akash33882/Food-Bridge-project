@@ -4,7 +4,7 @@ from fastapi import APIRouter, Query, WebSocket, WebSocketDisconnect
 from sqlalchemy import func, select, update
 from starlette.concurrency import run_in_threadpool
 
-from ..config import PUBLIC_URL
+from ..config import origin_for_host
 from ..database import SessionLocal, now
 from ..models import Notification
 from ..security.auth import Current, DB, fail, session_user
@@ -42,7 +42,8 @@ def current_snapshot(token):
 
 @router.websocket("/notifications/live")
 async def live(socket: WebSocket):
-    if socket.headers.get("origin") != PUBLIC_URL:
+    origin = origin_for_host(socket.headers.get("host", ""))
+    if origin is None or socket.headers.get("origin") != origin:
         await socket.close(code=1008)
         return
     token = socket.cookies.get("fb_access")

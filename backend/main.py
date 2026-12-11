@@ -11,7 +11,7 @@ from starlette.concurrency import run_in_threadpool
 
 from database.migrations import migrate
 
-from .config import API, ROOT, check_configuration
+from .config import API, ON_RENDER, ROOT, check_configuration
 from .database import SessionLocal, begin_write
 from .middleware.http import RequestProtection
 from .routers import admin, auth, community, donations, notifications, people, workflow
@@ -38,6 +38,10 @@ async def monitor():
 async def lifespan(app):
     check_configuration()
     migrate()
+    if ON_RENDER:
+        from .services.render_startup import initialize
+
+        initialize()
     task = asyncio.create_task(monitor())
     try:
         yield
