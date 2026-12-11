@@ -8,15 +8,35 @@ The web, Android and Windows clients share a FastAPI backend, a SQLite database 
 
 ## Run on Windows
 
-1. Install Python 3.11 or later if it is missing. Open Command Prompt or PowerShell in the project folder.
-2. Run `setup.bat` from Command Prompt or `.\setup.bat` from PowerShell. Setup creates the virtual environment, installs dependencies, generates a local secret and initializes SQLite.
-3. Run `start.bat demo` or `.\start.bat demo` for fictional samples from Mysuru and Bengaluru.
-4. Open [Food Bridge](http://127.0.0.1:8000) or [the local API documentation](http://127.0.0.1:8000/docs).
-5. Run `.venv\Scripts\python -m scripts.manage demo-accounts` in a second terminal to view the four local demo sign-ins. The demo database is stored in `storage/demo/`.
+If the [local demo](http://127.0.0.1:8017/) is already open and working, skip to step 4.
 
-If port 8000 is occupied, use `start.bat demo --port 8014` and open [port 8014](http://127.0.0.1:8014).
+1. **Open PowerShell in the project folder.** Install Python 3.11 or later if needed. If you saved the project elsewhere, use that folder in the command.
 
-For your own local data, run `start.bat`. To create the first administrator, run `.venv\Scripts\python -m scripts.manage admin you@example.com` and enter a password at the private prompt.
+   ```powershell
+   cd "A:\LEARNINGS\Project\Food Bridge Simple"
+   ```
+
+2. **Run the one-time setup.** It creates the Python virtual environment, installs the dependencies, generates a local secret and initializes SQLite. Installing the dependencies on a fresh machine requires internet access.
+
+   ```powershell
+   .\setup.bat
+   ```
+
+3. **Start the demo.** Keep this PowerShell window open while using Food Bridge. Then open the [web app](http://127.0.0.1:8017/) or the [API documentation](http://127.0.0.1:8017/docs).
+
+   ```powershell
+   .\start.bat demo --port 8017
+   ```
+
+4. **Get the demo sign-ins.** Open a second PowerShell window in the same project folder and run the command below. It displays the Donor, NGO, Volunteer and Admin accounts. Use **Sign out** in the app to switch roles. The demo keeps its fictional data in `storage/demo/`.
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m scripts.manage demo-accounts
+   ```
+
+5. **Stop the server.** Press **Ctrl+C** in the PowerShell window where you started it.
+
+For your own local data, run `.\start.bat` and open [Food Bridge on port 8000](http://127.0.0.1:8000/). To create the first administrator, run `.\.venv\Scripts\python.exe -m scripts.manage admin you@example.com` and enter a password at the private prompt. If the selected port is occupied, pass a free port using `--port` and open that same port in your browser.
 
 ## Clients and documentation
 
