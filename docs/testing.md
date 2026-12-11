@@ -8,6 +8,21 @@ Run the Python checks from the repository root.
 
 The suite exercises authentication, refresh and logout, role authorization, private uploads, request races, matching, expiry, signed agreements, volunteer assignment, OTP handling, safe collection and receipt, analytics, recycling, complaints, backups and WebSocket notification state.
 
+## Presentation test checklist
+
+For an existing donor and verified NGO in the demo database, the operator can add a labeled showcase using `python -m scripts.manage demo-showcase donor@example.test ngo@example.test`. It creates five fictional donations and an approved demo pickup volunteer. Append `--volunteer-login` in a private terminal to display the generated volunteer sign-in. Repeating the seed preserves the same donation records. Use a new listing from the donor panel when you need a fresh pickup window.
+
+| Test | Expected result |
+| --- | --- |
+| Sign in as the donor, sign out, then sign in as the NGO | Each account opens the correct workspace and sign-out returns to sign-in. |
+| Search for **Demo** under **Discover food**. Open **Lemon rice meal boxes**. | The available listing shows quantity and pickup window. The exact address and phone are private at this stage. |
+| Send **Accept donation** as the NGO, then approve the request as the donor | The NGO sees a pending request until approval. After approval, the exact pickup address and contact actions appear. The demo phone is a placeholder. Use **Copy phone number** to test the control. |
+| Sign the agreement with both roles, schedule pickup, and assign the demo volunteer | Pickup scheduling becomes available after both signatures. The assigned volunteer sees the task. |
+| Accept the volunteer task and collect using the donor’s pickup code | A wrong code is rejected. A valid code permits one collection. The volunteer can then record delivery. |
+| Open **Demo · Idli and sambar packs** as the NGO and choose **Confirm receipt** | The listing moves from Delivered to Completed. Completed servings and kilograms increase in **Impact analytics**. |
+| Try publishing a new donation before accepting the food safety agreement | Publication is blocked. The draft stays available for editing. |
+| Open **Donation map** and try **Choose on map** on a donor form | Street tiles display when available. The coordinate grid and manual pickup fields remain usable when tiles fail. |
+
 Run Android tests and assemble the APK from `android/` with `gradlew.bat assembleDebug testDebugUnitTest`. Run the Windows tests from `windows/` with `mvn test`. The optional JavaFX WebView test takes `FB_JAVAFX_TEST_URL`, `FB_JAVAFX_TEST_EMAIL` and `FB_JAVAFX_TEST_PASSWORD` from the environment for a local demo server. The Edge browser check can be run with `python tests/end_to_end/browser_smoke.py http://127.0.0.1:8000` against demo mode.
 
 ## Results on 10 December 2026

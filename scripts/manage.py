@@ -20,10 +20,14 @@ def configure():
 def parser():
     cli = argparse.ArgumentParser(description="Food Bridge local operator")
     commands = cli.add_subparsers(dest="command",required=True)
-    for name in ("configure","init","demo","demo-accounts","admin","serve","recovery","restore"):
+    for name in ("configure","init","demo","demo-accounts","demo-showcase","admin","serve","recovery","restore"):
         command = commands.add_parser(name)
         if name == "demo-accounts":
             command.add_argument("--json",action="store_true")
+        if name == "demo-showcase":
+            command.add_argument("donor_email")
+            command.add_argument("ngo_email")
+            command.add_argument("--volunteer-login",action="store_true",help="show the fictional volunteer credentials in a private terminal")
         if name == "serve":
             command.add_argument("--demo",action="store_true")
             command.add_argument("--lan",metavar="PRIVATE_IP")
@@ -46,7 +50,7 @@ def main():
     configure()
     if args.command == "configure":
         return
-    if args.command in {"demo", "demo-accounts"} or getattr(args,"demo",False):
+    if args.command in {"demo", "demo-accounts", "demo-showcase"} or getattr(args,"demo",False):
         os.environ["FB_DEMO"]="1"
     bind = "127.0.0.1"
     if args.command == "serve":
@@ -71,6 +75,17 @@ def main():
     from backend.config import check_configuration
     from backend.database import SessionLocal, begin_write
     from database.migrations import migrate
+    if args.command == "demo-showcase":
+        from database.seeds.showcase import require_demo_database, seed_showcase
+        try:
+            require_demo_database()
+            check_configuration()
+            migrate()
+            result = seed_showcase(args.donor_email, args.ngo_email, show_volunteer_login=args.volunteer_login)
+        except ValueError as error:
+            cli.error(str(error))
+        print(json.dumps(result, indent=2))
+        return
     check_configuration()
     if args.command == "restore":
         from backend.services.backups import restore

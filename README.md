@@ -38,6 +38,37 @@ If the [local demo](http://127.0.0.1:8017/) is already open and working, skip to
 
 For your own local data, run `.\start.bat` and open [Food Bridge on port 8000](http://127.0.0.1:8000/). To create the first administrator, run `.\.venv\Scripts\python.exe -m scripts.manage admin you@example.com` and enter a password at the private prompt. If the selected port is occupied, pass a free port using `--port` and open that same port in your browser.
 
+### List registered accounts
+
+Run this in PowerShell from the project folder. It opens both SQLite databases in read-only mode and lists names, emails, roles, and account status, excluding deleted accounts and built-in demo sign-ins.
+
+```powershell
+@'
+import sqlite3
+from contextlib import closing
+from pathlib import Path
+
+for path in (Path("storage/foodbridge.db"), Path("storage/demo/foodbridge.db")):
+    if not path.is_file():
+        continue
+
+    print(f"\n{path}")
+    with closing(sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        rows = db.execute(
+            "SELECT name, email, role, active FROM users "
+            "WHERE deleted = 0 AND email NOT LIKE ? ORDER BY name",
+            ("%@foodbridge.demo",),
+        ).fetchall()
+
+    for name, email, role, active in rows:
+        print(f"{name} | {email} | {role} | {'Active' if active else 'Inactive'}")
+    if not rows:
+        print("No registered accounts to show.")
+'@ | .\.venv\Scripts\python.exe -
+```
+
+Accounts registered while **Demonstration mode** was active appear under `storage/demo/foodbridge.db`.
+
 ## Clients and documentation
 
 | Guide | Contents |
