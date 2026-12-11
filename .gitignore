@@ -1,0 +1,17 @@
+.env
+.venv/
+.deps/
+__pycache__/
+.pytest_cache/
+*.pyc
+database/*.db*
+storage/*
+!storage/.gitkeep
+android/.gradle/
+android/local.properties
+android/**/build/
+windows/target/
+dist/
+.tooling/
+.pytest-run/
+.browser-test/

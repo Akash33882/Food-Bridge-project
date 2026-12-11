@@ -1,0 +1,9 @@
+<resources>
+    <style name="FoodBridgeTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#173C2B</item>
+        <item name="android:navigationBarColor">#173C2B</item>
+        <item name="android:windowBackground">#F8F9F4</item>
+        <item name="android:colorAccent">#15803D</item>
+    </style>
+</resources>
